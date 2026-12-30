@@ -30,6 +30,7 @@ import {
   Timer,
   Wallet,
   Receipt,
+  Mail,
 } from "lucide-react";
 
 const navGroups = [
@@ -45,6 +46,7 @@ const navGroups = [
       { href: "/tasks", label: "Ülesanded", icon: ClipboardList },
       { href: "/reminders", label: "Meeldetuletused", icon: Bell },
       { href: "/arved", label: "Arved", icon: Receipt },
+      { href: "/postkast", label: "Postkast", icon: Mail },
     ],
   },
   {
