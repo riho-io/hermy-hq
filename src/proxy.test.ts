@@ -64,6 +64,14 @@ test('correct header does not open other methods, other APIs or pages', async ()
   assert.match(page.headers.get('location') ?? '', /\/login$/);
 });
 
+test('garden API needs a session for reading and writing', async () => {
+  for (const method of ['GET', 'PUT']) {
+    assert.equal((await proxy(req('/api/garden', { method }))).status, 401, method);
+  }
+  const cookie = await sessionCookie();
+  assert.ok(passed(await proxy(req('/api/garden', { cookie }))));
+});
+
 test('logged-in user still reaches pages and APIs without the header', async () => {
   process.env.INTERNAL_API_SECRET = GOOD_SECRET;
   const cookie = await sessionCookie();
