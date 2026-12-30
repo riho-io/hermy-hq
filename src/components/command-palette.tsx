@@ -23,6 +23,7 @@ import {
   CornerDownLeft,
   Search,
   type LucideIcon,
+  Mail,
 } from "lucide-react";
 
 interface NavItem {
@@ -42,6 +43,7 @@ const NAV: NavItem[] = [
   { label: "Ideed", href: "/ideas", icon: Lightbulb },
   { label: "Aed", href: "/garden", icon: Sprout },
   { label: "Ülesanded", href: "/tasks", icon: ListChecks },
+  { label: "Postkast", href: "/postkast", icon: Mail },
   { label: "Hermes", href: "/hermes", icon: Sparkles },
 ];
 
